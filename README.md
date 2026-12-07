@@ -76,4 +76,4 @@ kernels and logged no package versions, so a re-run can differ in the 3rd–4th 
 
 ## Licence
 
-<!-- To be decided by the authors (e.g. MIT for code, CC BY 4.0 for the result files). The earlier repository kaihan1359/Multi-source-Recommender-System- is MIT. -->
+Code and notebooks: MIT (`LICENSE`). Result files and figures: CC BY 4.0 (`LICENSE-DATA.md`). The datasets are not covered (see `docs/DATA.md`).
