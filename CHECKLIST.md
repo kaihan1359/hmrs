@@ -50,7 +50,7 @@ Numbers without "?" come from the user's task or from `docs/history/S2_README_tr
 1. The fusion-variant caveat in the old S2 note is wrong. The Yelp "HMRS-Concat" variant is also static 1/3 weights, not a learned concatenation.
 2. The Yelp Table 9 result is seed 42 only (CI ±0.0000). The claim "adaptive gate contributes beyond concatenation" rests on a paired t-test with p = 0.0142 and ΔNDCG = +0.0013.
 3. The old S2 note says `S1_per_user_ndcg.npz` is archived in `kaihan1359/Multi-source-Recommender-System-`. It is not there.
-4. Google Maps: Sentiment-Aware RS returns exactly the VBPR metrics in 13.d, which suggests a fallback or a scoring bug.
+4. Google Maps: Sentiment-Aware RS returns exactly the VBPR metrics in 13.d. **Diagnosed** (`docs/DIAGNOSIS_sentiment_vbpr_google_maps.md`): VBPR returns NaN for every candidate and SA-RS a constant per user (all Ridge coefficients 0), so both rank by the same tie-broken candidate order. Both rows are degenerate on Google Maps; Yelp VBPR shows the same signature (Coverage 1.000, vs-chance 1.00) and must be checked.
 5. Google Maps run-to-run spread is large. The sensitivity operating point (a separate seed-42 retrain) has NDCG@10 = 0.0641, against 0.0430 for seed 42 in the main run.
 6. The executed `hmrs-yelp-2028` was not standalone: 13.g uses `time` before it is imported. Cell R0 fixes this in the re-run copy.
 7. The sensitivity cells print "Replace the 0.017 / 0.014 currently in the text". Check that Section IV.E uses GM 0.026/0.018 and Yelp 0.009/0.029.
@@ -61,4 +61,4 @@ Numbers without "?" come from the user's task or from `docs/history/S2_README_tr
 12. Current S2 text says the per-user NDCG@10 arrays "are archived with the code". Now true: `supporting_information/S2_Data/per_user/` (37 files, user position only, no raw ids).
 13. Current Data Availability cites only the Kaggle mirror for Yelp. PLOS asks for the primary source, so cite https://www.yelp.com/dataset and state why the data cannot be redistributed.
 14. Google Maps re-run (2026-12-07): the qualitative result is unchanged (no modality and not the gate is significant, pooled or per seed), but most Table 13–15 values differ in the 3rd–4th decimal, e.g. replication NDCG@10 0.0415 (manuscript 0.0405), HitRate@10 0.0966 (0.0939), smallest Holm-adjusted p 0.671 (0.397). Kaggle's "pin to original environment" did not restore the original image: the re-run used Python 3.13 / torch 2.11 / T4, the original Python 3.10 / P100. The manuscript tables should be updated from `supporting_information/S2_Data/`.
-15. The re-run reproduces issue 4: Sentiment-Aware RS again has exactly the VBPR metrics.
+15. The re-run reproduces issue 4: Sentiment-Aware RS again has exactly the VBPR metrics (cause in item 4).
