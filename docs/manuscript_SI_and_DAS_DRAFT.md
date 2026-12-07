@@ -65,6 +65,50 @@ result files underlying the tables and figures are available at https://github.c
 
 ---
 
+## Updated values for Tables 13–15 (Google Maps re-run, 2026-12-07)
+
+Generated from `supporting_information/S2_Data/` (4 decimals, as printed in the manuscript). The previous values and every difference are in `docs/RERUN_DIFFERENCES_google_maps_2026-12-07.md`. The conclusion is unchanged: no modality and not the gating mechanism changes NDCG@10 significantly.
+
+**Table 13. Modality and fusion ablation (mean ± t-based 95 % CI over seeds 42–46).**
+
+| Variant | HitRate@10 | NDCG@10 | Coverage | Diversity |
+|---|---|---|---|---|
+| Full HMRS | 0.0966 ± 0.0249 | 0.0415 ± 0.0116 | 0.1180 ± 0.0104 | 0.5027 ± 0.0111 |
+| Without sentiment | 0.0993 ± 0.0302 | 0.0431 ± 0.0149 | 0.1440 ± 0.0606 | 0.5079 ± 0.0061 |
+| Without visual | 0.1020 ± 0.0293 | 0.0473 ± 0.0117 | 0.1440 ± 0.0286 | 0.5016 ± 0.0156 |
+| Without trust | 0.0966 ± 0.0345 | 0.0403 ± 0.0170 | 0.1160 ± 0.0142 | 0.5059 ± 0.0078 |
+| Gate replaced by uniform averaging | 0.0952 ± 0.0267 | 0.0427 ± 0.0112 | 0.1240 ± 0.0167 | 0.4991 ± 0.0131 |
+
+**Table 14. Paired Wilcoxon signed-rank tests on per-user NDCG@10 (pooled over seeds), Holm-corrected across the four comparisons.**
+
+| Comparison | n pairs | median Δ NDCG | Wilcoxon p | Holm-adjusted p | significant (0.05) |
+|---|---|---|---|---|---|
+| Full HMRS vs without visual | 735 | 0.0000 | 0.1679 | 0.6715 | no |
+| Full HMRS vs without sentiment | 735 | 0.0000 | 0.6730 | 1.0000 | no |
+| Full HMRS vs without trust | 735 | 0.0000 | 0.5108 | 1.0000 | no |
+| Full HMRS vs uniform averaging | 735 | 0.0000 | 0.5607 | 1.0000 | no |
+
+Per seed (5 seeds × 4 comparisons, Holm within seed): 0 of 20 significant; smallest Holm-adjusted p = 0.1970.
+
+**Table 15. Proposed model: first run (S1, manuscript Tables 4–5) vs replication run (S2).**
+
+| Quantity | First run | Replication run | Difference |
+|---|---|---|---|
+| HitRate@10 | 0.1048 | 0.0966 | -0.0082 |
+| NDCG@10 | 0.0474 | 0.0415 | -0.0058 |
+| Recall@10 | 0.1048 | 0.0966 | -0.0082 |
+| Precision@10 | 0.0105 | 0.0097 | -0.0008 |
+| Coverage | 0.1480 | 0.1180 | -0.0300 |
+| Diversity | 0.5015 | 0.5027 | +0.0012 |
+| Novelty | 7.0944 | 7.0953 | +0.0010 |
+| ExposureGini | 0.8947 | 0.8994 | +0.0047 |
+| DPD | 0.0633 | 0.0715 | +0.0082 |
+| EOD | 0.0700 | 0.0603 | -0.0097 |
+
+Suggested sentence for the text: "The replication used the same code and seeds on a different Kaggle image (Python 3.13, PyTorch 2.11, NVIDIA T4; the first run used Python 3.10, GPU type not recorded), and the deterministic-kernel setting was requested only in the replication; the differences in Table 15 therefore combine seed-level nondeterminism and software/hardware differences."
+
+---
+
 ## Response to the reviewer (draft paragraph)
 
 > We thank the reviewer for this request. The complete source code and all algorithms are now released

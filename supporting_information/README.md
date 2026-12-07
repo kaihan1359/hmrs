@@ -1,9 +1,7 @@
 # Supporting Information files
 
 Every file here is written by code: either directly by a notebook (`to_csv`) or by a script in
-`scripts/` that reads a notebook's own output. The one exception is the set of S2 files marked
-**TRANSCRIBED**. Those are temporary and will be replaced by the Google Maps re-run (see
-`MANIFEST.csv` → status). Every result file appears in exactly one place.
+`scripts/` that reads a notebook's own output. Every result file appears in exactly one place.
 
 ## S1 Data — main experiments, both datasets
 
@@ -25,16 +23,25 @@ the modality/fusion ablation and its significance tests.
 
 | File (`S2_Data/`) | Contents | Status |
 |---|---|---|
-| `S2_ablation_runs_google_maps.csv` | 5 variants × seeds 42–46 | TRANSCRIBED → re-run |
-| `S2_ablation_summary_google_maps.csv` | Seed means and t-based 95 % CI (Table 13) | TRANSCRIBED → re-run |
-| `S2_ablation_tests_google_maps.csv` | Wilcoxon signed-rank on per-user NDCG@10, Holm across 4 comparisons (Table 14) | TRANSCRIBED → re-run (`scripts/stats_wilcoxon_holm.py`) |
-| `S2_run_to_run_google_maps.csv` | First run (S1) vs replication (Table 15) | TRANSCRIBED → re-run (`scripts/compare_rerun.py`) |
-| `S2_gamma_eta_grid_google_maps.csv` | (γ, η) grid of the replication run, seed 42 | TRANSCRIBED → re-run |
-| `per_user/google-maps_<method>_seed<k>.csv.gz` | Per-user NDCG@10 and Hit@10 (`user_idx`, no raw ids) | after re-run |
+All written by `notebooks/rerun/googlemaps_replication_rerun.ipynb` (Kaggle, 2026-12-07, GPU T4;
+environment in `environment/googlemaps_replication_*`) or computed from its output by `scripts/`.
 
-The original replication notebook was not archived and its per-user arrays
-(`S1_per_user_ndcg.npz`) were lost. The re-run notebook
-`notebooks/rerun/googlemaps_replication_rerun.ipynb` regenerates every S2 file by code.
+| File (`S2_Data/`) | Contents |
+|---|---|
+| `S2_results_corrected_google_maps.csv` | All methods, replication run (HMRS = mean of seeds 42–46) |
+| `S2_runs_per_seed_google_maps.csv` | HMRS per seed, replication run |
+| `S2_ablation_runs_google_maps.csv` | 5 variants × seeds 42–46, all metrics |
+| `S2_ablation_summary_google_maps.csv` | Seed means and t-based 95 % CI (Table 13) |
+| `S2_ablation_tests_google_maps.csv` | Wilcoxon signed-rank on per-user NDCG@10, Holm across 4 comparisons, pooled and per seed (Table 14) — `scripts/stats_wilcoxon_holm.py` |
+| `S2_run_to_run_google_maps.csv` | First run (S1) vs replication (Table 15) — `scripts/compare_rerun.py` |
+| `S2_gamma_eta_grid_google_maps.csv`, `S2_gamma_eta_runs_per_seed_google_maps.csv` | (γ, η) grid of the replication run, seed 42 |
+| `S2_sensitivity_google_maps.csv` | Sensitivity sweep of the replication run, seed 42 |
+| `per_user/google-maps_<method>_seed<k>.csv.gz` | Per-user NDCG@10 and Hit@10 for every method, variant and seed (`user_idx`, no raw ids) |
+
+The original replication notebook was not archived and its per-user arrays were lost; the values
+printed in the submitted manuscript (hand-transcribed) are kept in
+`docs/history/S2_values_printed_in_manuscript/` and every difference is listed in
+`docs/RERUN_DIFFERENCES_google_maps_2026-12-07.md`.
 
 ## S3 Data — Yelp ablation and computational cost
 
