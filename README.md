@@ -47,7 +47,7 @@ All notebooks need a GPU (Kaggle P100 was used). Always run them with **Save Ver
 | Paper item | Run | Produces |
 |---|---|---|
 | Tables 4–5 (Google Maps main), Figure 8 (GM), Table 10 (GM) | `notebooks/executed/hmrs-google-maps-restaurant-reviews-t2028.ipynb`, cells 13.a–13.f | `results_corrected.csv`, `hmrs_runs_per_seed.csv`, `pareto_*.csv`, `table10_sensitivity.csv`, `Figure_8_Pareto.*` → `S1_Data/google-maps/`, `figures/` |
-| Yelp main table, Figure 8 (Yelp), Table 10 (Yelp) | `notebooks/executed/hmrs-yelp-2027.ipynb`, cells 13.a–13.f (~6.5 GPU-h) | same names → `S1_Data/yelp/`, `figures/` |
+| Tables 6–7 (Yelp main), Table 16 + Figure 8 (Yelp grid), Table 10 (Yelp) | `notebooks/executed/hmrs-yelp-2027.ipynb`, cells 13.a–13.f (~6.5 GPU-h) | same names → `S1_Data/yelp/`, `figures/` |
 | Table 9 (Yelp ablation), Table 11 (cost) | `notebooks/rerun/yelp_ablation_cost_rerun.ipynb` (~7 GPU-h) | `si_out/S3_Data/*`, `si_out/per_user/yelp_*` |
 | Tables 13–15 (Google Maps replication, Wilcoxon + Holm, run-to-run) | `notebooks/rerun/googlemaps_replication_rerun.ipynb` (< 1 GPU-h) | `si_out/S2_Data/*`, `si_out/per_user/google-maps_*` |
 

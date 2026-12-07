@@ -2,7 +2,7 @@
 
 Legend: ✅ done · 🟡 interim (true and code-derived, to be superseded) · ⏳ waiting for a re-run on Kaggle · 👤 needs an author action · ❌ cannot be recovered
 
-Table numbers marked "?" could not be confirmed: the manuscript and `AUDIT_fa.md` were not available.
+Table numbers marked "?" are not confirmed. Tables 6–7, 9, 11, 13–16 are confirmed from the manuscript's SI text (received 2026-12-07); `AUDIT_fa.md` and the full manuscript were not available.
 Numbers without "?" come from the user's task or from `docs/history/S2_README_transcription_2026.txt`.
 
 ## Paper tables / figures → files
@@ -10,8 +10,8 @@ Numbers without "?" come from the user's task or from `docs/history/S2_README_tr
 | Paper item | Dataset | File(s) in repo | Produced by | Status |
 |---|---|---|---|---|
 | Tables 4–5 main comparison (?) | Google Maps | `supporting_information/S1_Data/google-maps/google-maps_results_corrected.csv`, `…_runs_per_seed.csv` | executed GM notebook, cell 13.d (`to_csv`) | ✅ checked against printed output |
-| Yelp main comparison (table no. ?) | Yelp | `supporting_information/S1_Data/yelp/yelp_results_corrected.csv`, `…_runs_per_seed.csv` | `hmrs-yelp-2027`, 13.d | ✅ checked against printed output; now stored in S1 only |
-| Figure 8 + (γ, η) grid | both | `S1_Data/<ds>/<ds>_pareto_grid.csv`, `…_pareto_runs_per_seed.csv`, `figures/<ds>_Figure_8_Pareto.{png,pdf}` | 13.e | ✅ (Yelp: the γ=1.0/η=0.4 point is in the CSV but missing from the printed log, because it was restored from a checkpoint) |
+| Tables 6–7, Yelp main comparison | Yelp | `supporting_information/S1_Data/yelp/yelp_results_corrected.csv`, `…_runs_per_seed.csv` | `hmrs-yelp-2027`, 13.d | ✅ checked against printed output; now stored in S1 only |
+| Table 16 (Yelp grid) + Figure 8 | both | `S1_Data/<ds>/<ds>_pareto_grid.csv`, `…_pareto_runs_per_seed.csv`, `figures/<ds>_Figure_8_Pareto.{png,pdf}` | 13.e | ✅ (Yelp: the γ=1.0/η=0.4 point is in the CSV but missing from the printed log, because it was restored from a checkpoint) |
 | Table 10 sensitivity | both | `S1_Data/<ds>/<ds>_table10_sensitivity.csv` | 13.f | ✅ (multipliers differ: GM 0.1/0.5/2/10×, Yelp 0.5/2×; SI text must say so) |
 | Table 9 Yelp ablation | Yelp | `S3_Data/S3_yelp_ablation_seed42_printed.csv`, `S3_yelp_ablation_ttest_printed.csv` | `hmrs-yelp-2028` 13.g printed output → `scripts/extract_printed_tables.py` | 🟡 seed 42 only; test is a paired t-test |
 | Table 9, 5 seeds + Wilcoxon/Holm | Yelp | `S3_Data/S3_yelp_ablation_{runs,summary,tests}.csv`, `S3_Data/per_user/` | `notebooks/rerun/yelp_ablation_cost_rerun.ipynb` + `compare_rerun.py` | ⏳ ~7 GPU-h |
@@ -56,4 +56,7 @@ Numbers without "?" come from the user's task or from `docs/history/S2_README_tr
 7. The sensitivity cells print "Replace the 0.017 / 0.014 currently in the text". Check that Section IV.E uses GM 0.026/0.018 and Yelp 0.009/0.029.
 8. No LICENSE file in the repo, though Zenodo lists the v1.0.1 record as CC BY 4.0. Add a LICENSE (e.g. MIT for code and CC BY 4.0 for results) before the new release so both say the same thing.
 9. `notebooks/executed/hmrs-google-maps-restaurant-reviews-t2028.ipynb`: the output of cell 0 (Kaggle's `os.walk` boilerplate, 1,134 lines of input-file paths whose names contain reviewer names) was replaced by a one-line note. No other output of any executed notebook was changed.
-10. Existing tags: v1.0.0, 1.0.1, v1.0.3. The manuscript's DOI 10.5281/zenodo.22306260 is the **v1.0.1** snapshot, which predates S1–S3. The next release should be v1.1.0, and its Zenodo version DOI goes into the manuscript.
+10. Existing tags: v1.0.0, 1.0.1, v1.0.3. The manuscript cites DOI 10.5281/zenodo.22307836 (an earlier record, 10.5281/zenodo.22306260, is the v1.0.1 snapshot). Both predate the S1–S3 structure. The next release should be v1.1.0, and its Zenodo version DOI goes into the manuscript.
+11. The manuscript's current S3 text ("Yelp exposure-control grid and per-seed results": Table 16 grid, per-seed Yelp runs, Tables 6–7, Yelp sensitivity) describes exactly the Yelp files that S1 ("both datasets") already covers. That is the duplication. Tables 9 and 11 are in no S file. Resolution in this repo: Yelp main results only in S1; S3 = Yelp ablation (Table 9) + cost (Table 11). Revised S1–S3 wording is in `docs/manuscript_SI_and_DAS_DRAFT.md`.
+12. Current S2 text says the per-user NDCG@10 arrays "are archived with the code". That becomes true only once the Google Maps re-run outputs are installed (`supporting_information/S2_Data/per_user/`).
+13. Current Data Availability cites only the Kaggle mirror for Yelp. PLOS asks for the primary source, so cite https://www.yelp.com/dataset and state why the data cannot be redistributed.
