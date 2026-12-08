@@ -19,6 +19,15 @@ re-run copies from them with a small, auditable set of changes:
 Model code, data handling, hyper-parameters and the evaluation protocol are
 not changed. Every patch must match exactly once or the build fails.
 
+The Yelp ablation is also built as a chain of three shorter notebooks
+(Kaggle limits one session to 9 hours; the five-seed ablation needs about 8):
+  part 1  seed 42 + cost table                       (~2.5 GPU-h)
+  part 2  seeds 43, 44 resumed from part 1's output  (~3.5 GPU-h)
+  part 3  seeds 45, 46 resumed from part 2's output  (~3.5 GPU-h)
+Each later part attaches the previous part's output (Add Input -> Notebook
+output); cell RP copies its runs into the ablation checkpoint, so finished
+(variant, seed) runs are restored, not retrained. Part 3's si_out is complete.
+
 Usage:  python scripts/build_rerun_notebooks.py
 """
 import copy
@@ -202,6 +211,28 @@ for _src, _dst in _MAP.items():
 '''
 
 
+def rp_cell(prev: int) -> str:
+    return f'''
+# =====================================================================
+# RP) Resume from part {prev}: attach its output with Add Input -> Notebook
+#     output. Its ablation runs become the checkpoint (restored, not
+#     retrained); its per-user files, environment logs and cost table are
+#     carried over so this part's si_out/ is complete.
+# =====================================================================
+import glob, shutil
+_prev = sorted(glob.glob("/kaggle/input/**/si_out", recursive=True))
+assert len(_prev) == 1, f"attach exactly one previous-part output, found {{_prev}}"
+_prev = Path(_prev[0])
+shutil.copy2(_prev / "S3_Data" / "S3_yelp_ablation_runs.csv", "table8_ablation.csv")
+for _sub in ("per_user", "environment", "S3_Data"):
+    for _f in (_prev / _sub).glob("*"):
+        if _f.is_file() and _f.name not in ("S3_yelp_ablation_runs.csv", "S3_yelp_ablation_summary.csv"):
+            (SI_OUT / _sub).mkdir(parents=True, exist_ok=True)
+            shutil.copy2(_f, SI_OUT / _sub / _f.name)
+print("restored from", _prev, ":", len(pd.read_csv("table8_ablation.csv")), "runs")
+'''
+
+
 def port_ablation_cell(yelp2028) -> str:
     """Cell 13.g of hmrs-yelp-2028, with the same patches, for Google Maps."""
     cells = yelp2028["cells"]
@@ -290,6 +321,32 @@ def main():
         "Derived from `notebooks/executed/hmrs-yelp-2027.ipynb`. Only needed if the manuscript "
         "reports per-user significance tests on the Yelp main table. ~6.5 GPU-hours."))
     json.dump(nb, open(DST / "yelp_main_rerun.ipynb", "w"), indent=1, ensure_ascii=False)
+    # ---------- Yelp ablation as a resumable chain of three parts ----------
+    parts = [(1, [42], None), (2, [42, 43, 44], 1), (3, [42, 43, 44, 45, 46], 2)]
+    for k, seeds, prev in parts:
+        nb = clean(y28); cells = nb["cells"]
+        i = find(cells, "# 13.g) Table 8")
+        patch(cells[i], (P_ABL_SEEDS[0], f"ABL_SEEDS = {seeds}  # [R-patch] part {k} of 3\n"))
+        for p in (P_ABL_SAVE, P_ABL_ROW):
+            patch(cells[i], p)
+        mapping = {"table8_ablation.csv": "S3_Data/S3_yelp_ablation_runs.csv",
+                   "table8_ablation_summary.csv": "S3_Data/S3_yelp_ablation_summary.csv"}
+        if prev is None:
+            mapping["table7_cost.csv"] = "S3_Data/S3_yelp_cost.csv"
+        else:
+            del cells[find(cells, "# 13.h) Table 7")]          # cost is measured once, in part 1
+            cells.insert(find(cells, "# 13.g) Table 8"), code_cell(rp_cell(prev)))
+        cells.append(code_cell(rz_cell(mapping)))
+        cells.insert(find(cells, "# HMRS (Google Maps) — Diversified Hybrid Recommender") + 1,
+                     code_cell(r0_cell("yelp", f"yelp_ablation_part{k}")))
+        cells.insert(0, md_cell(
+            f"# HMRS — Yelp ablation (Table 9), part {k} of 3: seeds {seeds}\n\n"
+            "Derived from `notebooks/executed/hmrs-yelp-2028.ipynb` by `scripts/build_rerun_notebooks.py`. "
+            + ("Also measures the computational cost (Table 11). " if prev is None else
+               f"**Attach the output of part {prev}** (Add Input → Notebook output) before running; "
+               "finished runs are restored from it, not retrained. ")
+            + "Run with **Save Version → Save & Run All**."))
+        json.dump(nb, open(DST / f"yelp_ablation_part{k}_rerun.ipynb", "w"), indent=1, ensure_ascii=False)
     print("built:", *sorted(p.name for p in DST.glob("*.ipynb")))
 
 
