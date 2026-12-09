@@ -21,8 +21,6 @@ From `notebooks/executed/hmrs-google-maps-restaurant-reviews-t2028.ipynb` (Googl
 A second, independent run of the whole Google Maps protocol (same code and seeds) together with
 the modality/fusion ablation and its significance tests.
 
-| File (`S2_Data/`) | Contents | Status |
-|---|---|---|
 All written by `notebooks/rerun/googlemaps_replication_rerun.ipynb` (Kaggle, 2026-12-07, GPU T4;
 environment in `environment/googlemaps_replication_*`) or computed from its output by `scripts/`.
 
@@ -45,16 +43,24 @@ printed in the submitted manuscript (hand-transcribed) are kept in
 
 ## S3 Data — Yelp ablation and computational cost
 
-| File (`S3_Data/`) | Contents | Status |
-|---|---|---|
-| `S3_yelp_ablation_seed42_printed.csv` | Table 9 as run: 5 variants, **seed 42 only**, 4 decimals | parsed from printed output by `scripts/extract_printed_tables.py` |
-| `S3_yelp_ablation_ttest_printed.csv` | The paired t-test Full HMRS vs HMRS-Concat printed with Table 9 | parsed from printed output |
-| `S3_yelp_cost_printed.csv` | Table 11: train s/epoch, peak GPU, inference ms/user | parsed from printed output |
-| `S3_yelp_ablation_runs.csv`, `S3_yelp_ablation_summary.csv`, `S3_yelp_ablation_tests.csv`, `S3_yelp_cost.csv`, `per_user/yelp_ablation_*.csv.gz` | 5-seed ablation, Wilcoxon + Holm, cost | after re-run (`notebooks/rerun/yelp_ablation_cost_rerun.ipynb`) |
+Written by the re-run chain `notebooks/rerun/yelp_ablation_part1_rerun.ipynb` → `part2` → `part3`
+(Kaggle, 2026-12-08/09, GPU T4; environment in `environment/yelp_ablation_part*`), or computed from
+its output by `scripts/`.
 
-The `*_printed.csv` files exist because cells 13.g/13.h ran in an interactive Kaggle session that
-was never saved as a version, so the CSVs they wrote were lost. Only the printed tables survived
-in the notebook.
+| File (`S3_Data/`) | Contents |
+|---|---|
+| `S3_yelp_ablation_runs.csv` | 5 variants × seeds 42–46, all metrics (Table 9) |
+| `S3_yelp_ablation_summary.csv` | Seed means and t-based 95 % CI (Table 9) |
+| `S3_yelp_ablation_tests.csv` | Wilcoxon signed-rank on per-user NDCG@10, Holm across 4 comparisons, pooled and per seed — `scripts/stats_wilcoxon_holm.py` |
+| `S3_yelp_cost.csv` | Train s/epoch, peak GPU, inference ms/user, measured in re-run part 1 (Table 15 of the revised manuscript; Table 11 before renumbering) |
+| `per_user/yelp_ablation_<variant>_seed<k>.csv.gz` | Per-user NDCG@10 and Hit@10, 14,129 users per file (`user_idx`, no raw ids) |
+| `S3_yelp_ablation_seed42_printed.csv`, `S3_yelp_ablation_ttest_printed.csv`, `S3_yelp_cost_printed.csv` | The values of the original single-seed run as printed by `notebooks/executed/hmrs-yelp-2028.ipynb` (its CSVs were never saved), kept for the record |
+
+Differences between the original values and the re-run are listed in
+`docs/RERUN_DIFFERENCES_yelp_ablation_2026-12-09.md`. In particular, the "- visual" variant at
+seed 45 reached NDCG@10 = 0.178 against ≈ 0.128 for every other run; it is reported as obtained, and
+the pooled test for that comparison is significant only because of that one run (no per-seed test
+other than seed 45 is significant).
 
 ## Known caveats (also stated in the manuscript)
 

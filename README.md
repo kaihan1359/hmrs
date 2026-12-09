@@ -17,7 +17,7 @@ supporting_information/
     S1_Data/          main experiments, Google Maps + Yelp (written by the notebooks)
     S2_Data/          Google Maps replication run, ablation, Wilcoxon + Holm, run-to-run
     S3_Data/          Yelp ablation (Table 9) and computational cost (Table 11)
-figures/              Figure 8 (Pareto front), PNG + PDF, both datasets
+figures/              (γ, η) Pareto figures, both datasets; figures/revised/: Figs 8, 11, 13 of the revised manuscript
 scripts/              download, statistics, extraction, comparison
 environment/          pip freeze + versions of each re-run (filled by the re-run)
 docs/                 data sources and licences; earlier notes kept for the record
@@ -41,14 +41,14 @@ python scripts/download_data.py --dest data/
 
 ## 2. Reproduce each table
 
-All notebooks need a GPU (Kaggle P100 was used). Always run them with **Save Version → Save & Run All
+All notebooks need a GPU (original runs: Kaggle P100; re-runs: Kaggle T4). Always run them with **Save Version → Save & Run All
 (Commit)**: outputs written in an interactive session are lost when the session ends.
 
 | Paper item | Run | Produces |
 |---|---|---|
 | Tables 4–5 (Google Maps main), Figure 8 (GM), Table 10 (GM) | `notebooks/executed/hmrs-google-maps-restaurant-reviews-t2028.ipynb`, cells 13.a–13.f | `results_corrected.csv`, `hmrs_runs_per_seed.csv`, `pareto_*.csv`, `table10_sensitivity.csv`, `Figure_8_Pareto.*` → `S1_Data/google-maps/`, `figures/` |
 | Tables 6–7 (Yelp main), Table 16 + Figure 8 (Yelp grid), Table 10 (Yelp) | `notebooks/executed/hmrs-yelp-2027.ipynb`, cells 13.a–13.f (~6.5 GPU-h) | same names → `S1_Data/yelp/`, `figures/` |
-| Table 9 (Yelp ablation), Table 11 (cost) | `notebooks/rerun/yelp_ablation_cost_rerun.ipynb` (~8 GPU-h, one session), or the chain `yelp_ablation_part1_rerun.ipynb` → `part2` → `part3` (each part attaches the previous part's output; Kaggle sessions are limited to 9 h) | `si_out/S3_Data/*`, `si_out/per_user/yelp_*` |
+| Table 9 (Yelp ablation), Table 11 (cost) | `notebooks/rerun/yelp_ablation_cost_rerun.ipynb` (~8 GPU-h, one session), or the chain `yelp_ablation_part1_rerun.ipynb` → `part2` → `part3` (each part attaches the previous part's output; Kaggle sessions are limited to 9 h) | `si_out/S3_Data/*`, `si_out/per_user/yelp_*` → `S3_Data/` (installed 2026-12-09) |
 | Tables 13–15 (Google Maps replication, Wilcoxon + Holm, run-to-run) | `notebooks/rerun/googlemaps_replication_rerun.ipynb` (< 1 GPU-h) | `si_out/S2_Data/*`, `si_out/per_user/google-maps_*` |
 
 After a re-run, download the `si_out/` folder from the version's **Output** tab and run
@@ -59,6 +59,7 @@ python scripts/compare_rerun.py --si-out path/to/si_out --install  # only after 
 ```
 
 Statistics alone: `python scripts/stats_wilcoxon_holm.py --help`.
+Revised-manuscript Figs 8, 11 and 13: `python scripts/make_revised_figures.py . figures/revised`.
 Values parsed from printed notebook output (Table 9/11 interim files): `python scripts/extract_printed_tables.py`.
 Rebuild the re-run notebooks from the executed ones: `python scripts/build_rerun_notebooks.py`.
 
@@ -72,7 +73,7 @@ kernels and logged no package versions, so a re-run can differ in the 3rd–4th 
 
 ## Citation
 
-<!-- Add the BibTeX entry and the Zenodo DOI of the release used in the paper. -->
+<!-- Add the BibTeX entry and the Zenodo DOI of release v1.1.0 once it is minted. -->
 
 ## Licence
 

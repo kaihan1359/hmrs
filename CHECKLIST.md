@@ -1,4 +1,4 @@
-# SI / Data Availability consistency checklist (status 2026-12-07)
+# SI / Data Availability consistency checklist (status 2026-12-09)
 
 Legend: ✅ done · 🟡 interim (true and code-derived, to be superseded) · ⏳ waiting for a re-run on Kaggle · 👤 needs an author action · ❌ cannot be recovered
 
@@ -13,9 +13,9 @@ Numbers without "?" come from the user's task or from `docs/history/S2_README_tr
 | Tables 6–7, Yelp main comparison | Yelp | `supporting_information/S1_Data/yelp/yelp_results_corrected.csv`, `…_runs_per_seed.csv` | `hmrs-yelp-2027`, 13.d | ✅ checked against printed output; now stored in S1 only |
 | Table 16 (Yelp grid) + Figure 8 | both | `S1_Data/<ds>/<ds>_pareto_grid.csv`, `…_pareto_runs_per_seed.csv`, `figures/<ds>_Figure_8_Pareto.{png,pdf}` | 13.e | ✅ (Yelp: the γ=1.0/η=0.4 point is in the CSV but missing from the printed log, because it was restored from a checkpoint) |
 | Table 10 sensitivity | both | `S1_Data/<ds>/<ds>_table10_sensitivity.csv` | 13.f | ✅ (multipliers differ: GM 0.1/0.5/2/10×, Yelp 0.5/2×; SI text must say so) |
-| Table 9 Yelp ablation | Yelp | `S3_Data/S3_yelp_ablation_seed42_printed.csv`, `S3_yelp_ablation_ttest_printed.csv` | `hmrs-yelp-2028` 13.g printed output → `scripts/extract_printed_tables.py` | 🟡 seed 42 only; test is a paired t-test |
-| Table 9, 5 seeds + Wilcoxon/Holm | Yelp | `S3_Data/S3_yelp_ablation_{runs,summary,tests}.csv`, `S3_Data/per_user/` | `notebooks/rerun/yelp_ablation_cost_rerun.ipynb` + `compare_rerun.py` | ⏳ ~7 GPU-h |
-| Table 11 cost | Yelp | `S3_Data/S3_yelp_cost_printed.csv` → `S3_yelp_cost.csv` after re-run | 13.h printed output | 🟡 / ⏳ |
+| Table 9 Yelp ablation (original) | Yelp | `S3_Data/S3_yelp_ablation_seed42_printed.csv`, `S3_yelp_ablation_ttest_printed.csv` | `hmrs-yelp-2028` 13.g printed output → `scripts/extract_printed_tables.py` | ✅ kept for the record; superseded by the 5-seed re-run |
+| Table 9, 5 seeds + Wilcoxon/Holm | Yelp | `S3_Data/S3_yelp_ablation_{runs,summary,tests}.csv`, `S3_Data/per_user/` (25 files) | `notebooks/rerun/yelp_ablation_part{1,2,3}_rerun.ipynb` + `compare_rerun.py` | ✅ re-run 2026-12-08/09; manuscript values to update |
+| Table 11 cost (Table 15 after renumbering) | Yelp | `S3_Data/S3_yelp_cost.csv` (re-run), `S3_yelp_cost_printed.csv` (original) | re-run part 1, 13.h | ✅ manuscript values to update |
 | Table 13 GM ablation | Google Maps | `S2_Data/S2_ablation_summary_google_maps.csv`, `S2_ablation_runs_google_maps.csv` | `googlemaps_replication_rerun.ipynb` (re-run 2026-12-07) | ✅ written by code; manuscript values to update |
 | Table 14 Wilcoxon + Holm | Google Maps | `S2_Data/S2_ablation_tests_google_maps.csv`, `S2_Data/per_user/` | `stats_wilcoxon_holm.py` on the re-run's per-user arrays | ✅ no comparison significant (pooled or per seed); manuscript p-values to update |
 | Table 15 run-to-run | Google Maps | `S2_Data/S2_run_to_run_google_maps.csv` | `compare_rerun.py` (S1 first run vs re-run) | ✅ manuscript values to update |
@@ -34,16 +34,16 @@ Numbers without "?" come from the user's task or from `docs/history/S2_README_tr
 | 2c | Recover `table8_ablation*`, `table7_cost` | ❌ as CSV; 🟡 tables parsed from the printed output instead |
 | 3a | Notebooks save per-user NDCG@10 (+Hit@10) | ✅ `notebooks/rerun/*` (built by `scripts/build_rerun_notebooks.py`, every patch marked `[R-patch]`) |
 | 3b | Seeds fixed, deterministic kernels, versions logged | ✅ cell R0 (writes `environment/`) |
-| 3c | Re-run on Kaggle | ✅ Google Maps (Kaggle `hmrs-gm-replication-rerun`, v1, T4); ⏳ Yelp ablation/cost: needs ~8 GPU-h, weekly quota exhausted (26.5/30 h on 2026-12-07) |
-| 3d | Wilcoxon/Holm recomputed from arrays; differences reported, paper not overwritten | ✅ Google Maps: `docs/RERUN_DIFFERENCES_google_maps_2026-12-07.md`; old values kept in `docs/history/S2_values_printed_in_manuscript/` |
+| 3c | Re-run on Kaggle | ✅ Google Maps (Kaggle `hmrs-gm-replication-rerun`, v1, T4); ✅ Yelp ablation/cost (Kaggle `hmrs-yelp-ablation-part1..3`, T4, 2026-12-08/09) |
+| 3d | Wilcoxon/Holm recomputed from arrays; differences reported, paper not overwritten | ✅ Google Maps: `docs/RERUN_DIFFERENCES_google_maps_2026-12-07.md`; ✅ Yelp: `docs/RERUN_DIFFERENCES_yelp_ablation_2026-12-09.md`; manuscript changes made only as tracked changes |
 | 4a | `supporting_information/S1_Data`, `S2_Data`, `S3_Data` | ✅ |
 | 4b | No duplication: Yelp per-seed only in S1 (root `S3_yelp_*` copies were byte-identical and are removed; `results/` merged into S1) | ✅ decision: S1 = main runs of both datasets, S2 = GM replication, S3 = Yelp ablation + cost |
 | 4c | Hand-copied S2 CSVs replaced by files written by code | ✅ |
-| 4d | `requirements.txt` pinned | ✅ scripts pinned; Google Maps notebook environment pinned in `environment/googlemaps_replication_pip_freeze.txt`; Yelp pending |
+| 4d | `requirements.txt` pinned | ✅ scripts pinned; notebook environments pinned in `environment/googlemaps_replication_pip_freeze.txt` and `environment/yelp_ablation_part{1,2,3}_pip_freeze.txt` |
 | 4e | README with reproduction per table, `MANIFEST.csv`, `scripts/check_manifest.py` | ✅ |
 | 4f | All notebooks executable, including replication | ✅ executed + re-run copies; the GM replication is rebuilt (ablation cell ported from Yelp 13.g, noted) |
-| 5 | GitHub release, Zenodo DOI, DOI in manuscript | 👤 needs push access + confirmation; best done after the re-runs |
-| 6 | S1–S3 descriptions + Data Availability | 🟡 `docs/manuscript_SI_and_DAS_DRAFT.md`; to merge with `AUDIT_fa.md` |
+| 5 | GitHub release, Zenodo DOI, DOI in manuscript | 👤 re-runs done; needs push access: merge `si-consistency` into `main`, tag `v1.1.0`, publish the release (Zenodo mints the DOI), replace the DOI placeholder in the manuscript |
+| 6 | S1–S3 descriptions + Data Availability | ✅ applied as tracked changes in the revised manuscript (2026-12-09); DOI placeholder until step 5 |
 
 ## Issues found that the manuscript should address
 
@@ -62,3 +62,15 @@ Numbers without "?" come from the user's task or from `docs/history/S2_README_tr
 13. Current Data Availability cites only the Kaggle mirror for Yelp. PLOS asks for the primary source, so cite https://www.yelp.com/dataset and state why the data cannot be redistributed.
 14. Google Maps re-run (2026-12-07): the qualitative result is unchanged (no modality and not the gate is significant, pooled or per seed), but most Table 13–15 values differ in the 3rd–4th decimal, e.g. replication NDCG@10 0.0415 (manuscript 0.0405), HitRate@10 0.0966 (0.0939), smallest Holm-adjusted p 0.671 (0.397). Kaggle's "pin to original environment" did not restore the original image: the re-run used Python 3.13 / torch 2.11 / T4, the original Python 3.10 / P100. The manuscript tables should be updated from `supporting_information/S2_Data/`.
 15. The re-run reproduces issue 4: Sentiment-Aware RS again has exactly the VBPR metrics (cause in item 4).
+16. Yelp ablation re-run (2026-12-08/09, 5 seeds, Wilcoxon + Holm on 70,645 pooled pairs): the adaptive gate is
+    **not** separated from the fixed uniform combination (pooled p = 0.0654, Holm 0.1962; mean NDCG@10 0.1278 vs
+    0.1280, i.e. the uniform combination is marginally higher; no per-seed test significant). The manuscript claim
+    "gate beats concatenation, p = 0.0142" (seed 42, paired t-test) is not reproduced; even at seed 42 the re-run
+    gives 0.1278 vs 0.1275 (Wilcoxon p = 0.956). Removing the trust or sentiment branch changes nothing (pooled
+    p = 0.603 and 0.488).
+17. The "- visual" variant at seed 45 is anomalous (HitRate@10 0.4705, NDCG@10 0.1782, Coverage 0.289 against
+    ≈ 0.33 / 0.128 / 0.045 in the other 24 runs). It is reported as obtained. It alone makes the pooled
+    Full-vs-"- visual" test significant (p = 6.5e-163); the other four seeds are not significant and point both
+    ways. Re-running that single configuration would show whether it is reproducible.
+18. Cost re-run (T4): HMRS 77.7 s/epoch, 9.35 GB, 3.56 ms/user; the original printed values (54.2 s, 11.03 GB,
+    1.71 ms) came from a different, unrecorded GPU. Both files are kept.
